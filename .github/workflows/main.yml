@@ -17,6 +17,8 @@ jobs:
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@v3.33
         with:
+          committer_token: ${{ secrets.METRICS_TOKEN }}
+          committer_message: "Update ${filename} - [Skip GitHub Action] [skip ci]"
           filename: general.svg
           token: ${{ secrets.METRICS_TOKEN }}
           base: activity, community, repositories
@@ -39,6 +41,8 @@ jobs:
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
+          committer_token: ${{ secrets.METRICS_TOKEN }}
+          committer_message: "Update ${filename} - [Skip GitHub Action] [skip ci]"
           filename: sponsors.svg
           token: ${{ secrets.METRICS_TOKEN }}
           base: ""
@@ -51,6 +55,8 @@ jobs:
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
+          committer_token: ${{ secrets.METRICS_TOKEN }}
+          committer_message: "Update ${filename} - [Skip GitHub Action] [skip ci]"
           filename: achievements.svg
           token: ${{ secrets.METRICS_TOKEN }}
           base: ""
@@ -62,6 +68,8 @@ jobs:
         if: ${{ success() || failure() }}
         uses: lowlighter/metrics@latest
         with:
+          committer_token: ${{ secrets.METRICS_TOKEN }}
+          committer_message: "Update ${filename} - [Skip GitHub Action] [skip ci]"
           filename: medias.svg
           base: ""
           token: NOT_NEEDED
