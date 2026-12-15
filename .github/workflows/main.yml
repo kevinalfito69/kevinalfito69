@@ -7,6 +7,28 @@ on:
   push: {branches: ["master", "main"]}
 
 jobs:
+  achievements:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Render and validate achievements
+        env:
+          INPUT_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: bash .github/achievements.sh
+      - name: Publish achievements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add achievements.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update achievements.svg [skip ci]"
+          git pull --rebase
+          git push
+
   github-metrics:
     runs-on: ubuntu-latest
     permissions:
@@ -50,19 +72,6 @@ jobs:
           plugin_sponsors_sections: goal, list, about
           plugin_sponsors_size: 24
           plugin_sponsors_title: Sponsor Me!
-
-      - name: Achievements
-        if: ${{ success() || failure() }}
-        uses: lowlighter/metrics@latest
-        with:
-          committer_token: ${{ secrets.METRICS_TOKEN }}
-          committer_message: "Update ${filename} - [Skip GitHub Action] [skip ci]"
-          filename: achievements.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          base: ""
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_fortune: yes
 
       - name: Medias
         if: ${{ success() || failure() }}
