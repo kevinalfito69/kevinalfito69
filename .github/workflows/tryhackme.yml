@@ -14,8 +14,38 @@ jobs:
         with:
           persist-credentials: false
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - run: node .github/tryhackme.cjs
+      - name: Render dark embed or refresh official PNG fallback
+        run: |
+          if ! node .github/tryhackme.cjs; then
+            echo "Embed unavailable, using public profile image"
+            bash .github/tryhackme-fallback.sh
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: badge
-          path: assets/tryhackme.png
+          path: assets/tryhackme.*
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: badge
+          path: assets
+      - name: Publish badge
+        run: |
+          if test -s assets/tryhackme.png; then
+            sed -i 's|assets/tryhackme.svg|assets/tryhackme.png|' README.md
+          fi
+          git add README.md assets/tryhackme.*
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh TryHackMe badge [skip ci]"
+          git pull --rebase
+          git push

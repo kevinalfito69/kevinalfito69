@@ -43,7 +43,7 @@
 
 ## 🌌 TryHackMe Badge
 
-<img align="center" src="https://tryhackme-badges.s3.amazonaws.com/kevinalfito.png" alt="TryHackMe"/>
+<a href="https://tryhackme.com/p/kevinalfito"><img width="300" src="./assets/tryhackme.svg" alt="TryHackMe profile of kevinalfito"/></a>
 
   
 
