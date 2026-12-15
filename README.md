@@ -31,7 +31,7 @@
 [<img align="left" width="390" alt="GitHub activity and starred topics" src="/general.svg"/>](#)
 [<img align="right" width="390" alt="AniList favorites" src="/medias.svg"/>](#)
 [<img align="right" width="390"  alt="Achievements and fortune" src="./achievements.svg"/>](#)
-[<img align="right" width="390" alt="Sponsor me" src="/sponsors.svg">](https://github.com/sponsors/kevinalfito69)
+[<img align="left" width="390" alt="Sponsor me" src="/sponsors.svg">](https://github.com/sponsors/kevinalfito69)
 
 [<img width="100%" height="1" alt="" src="https://gist.githubusercontent.com/lowlighter/3c6eaedf50273adfb7a510822672f570/raw/placeholder.svg">](#)
 
