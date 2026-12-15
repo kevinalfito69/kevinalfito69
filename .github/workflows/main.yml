@@ -53,6 +53,8 @@ jobs:
           plugin_languages_sections: most-used,
           plugin_languages_indepth: yes
           plugin_languages_limit: 2
+          extras_css: |
+            .topics img[alt="Django"],.topics img[alt="PWA"],.topics img[alt="Astro"]{background:#f0f3f6}
           plugin_topics: yes
           plugin_topics_limit: 0
           plugin_topics_mode: icons

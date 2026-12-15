@@ -35,7 +35,7 @@
 
 [<img width="100%" height="1" alt="" src="https://gist.githubusercontent.com/lowlighter/3c6eaedf50273adfb7a510822672f570/raw/placeholder.svg">](#)
 
-[![](https://visitcount.itsvg.in/api?id=kevinalfito69&label=Profile%20Views&color=12&icon=5&pretty=true)](https://visitcount.itsvg.in)
+![Profile views](https://komarev.com/ghpvc/?username=kevinalfito69&label=Profile%20views&color=blue&style=flat)
 <p>
 <img  src="https://media.tenor.com/pPKOYQpTO8AAAAAM/monkey-developer.gif" width="200px"/>
 </p>
