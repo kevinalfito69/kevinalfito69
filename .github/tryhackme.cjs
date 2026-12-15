@@ -6,7 +6,12 @@ const src = 'https://tryhackme.com/badge/t/ddacf98db5a40882ba22761e8534fcc60d1f3
   try {
     const page = await browser.newPage({deviceScaleFactor: 2});
     page.on('response', r => console.log(r.status(), r.request().resourceType(), new URL(r.url()).hostname));
-    await page.setContent(`<style>body{margin:0}#badge{display:inline-block;line-height:0}</style><div id="badge"><script src="${src}"></script></div>`);
+    page.on('requestfailed', r => console.log(r.failure()));
+    page.on('pageerror', e => console.log(e.message));
+    await page.route('http://localhost:8080/', route => route.fulfill({contentType:'text/html', body:`<style>body{margin:0}#badge{display:inline-block;line-height:0}</style><div id="badge"><script src="${src}"></script></div>`}));
+    await page.goto('http://localhost:8080/');
+    await page.waitForTimeout(4000);
+    console.log(await page.evaluate(() => document.body.innerHTML.slice(0, 550)));
     await page.evaluate(() => document.fonts.ready);
     const badge = page.locator('#badge');
     const size = await badge.boundingBox();
