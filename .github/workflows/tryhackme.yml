@@ -1,0 +1,21 @@
+name: TryHackMe
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 4 * * *'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node .github/tryhackme.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: badge
+          path: assets/tryhackme.png
